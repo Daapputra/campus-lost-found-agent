@@ -26,7 +26,7 @@ RPT-0024,found,kunci sepeda,Kunci,Ada yang kehilangan kunci sepeda kehijauan? Di
 RPT-0025,lost,dompet kecil,Dompet,"dompet kecil warna kuning milik saya tertinggal di Aula Anwar Musaddad. baru dibeli, masih bagus kondisinya",kuning,Aula Anwar Musaddad,2026-09-04,55
 RPT-0026,lost,laptop Dell,Laptop,laptop Dell merah marun saya hilang di sekitar Mushola Gedung Fakultas Ushuluddin. baterai sudah mulai drop,merah marun,Mushola Gedung Fakultas Ushuluddin,2026-09-09,60
 RPT-0027,found,HP android,Handphone,Barang temuan: HP android berwarna dark blue di sekitar Taman Cibiru. pakai case bening,dark blue,sekitar Taman Cibiru,2026-09-11,75
-RPT-0028,found,dompet kulit,Dompet,Ada dompet kulit biru tua tak bertuan di Ruang UKM Seni & Musik (SC). resletingnya ada hiasan kecil. Silakan klaim,biru tua,Ruang UKM Seni & Musik (SC),2026-08-17,0
+RPT-0028,found,dompet kulit,Dompet,Ada dompet kulit biru tua di Ruang UKM Seni & Musik (SC). resletingnya ada hiasan kecil. Silakan klaim,biru tua,Ruang UKM Seni & Musik (SC),2026-08-17,0
 RPT-0029,found,gelang,Aksesori,Barang temuan di Gedung Lecture Hall (GKB): gelang coklat. necklace dengan pendant mini,coklat,Gedung Lecture Hall (GKB),2026-08-06,0
 RPT-0030,found,handphone Samsung,Handphone,Ketemu handphone Samsung hitam di Gedung Al-Jami'ah (Rektorat) tadi sore. background-nya gambar kucing,hitam,Gedung Al-Jami'ah (Rektorat),2026-09-22,0
 RPT-0031,lost,tas laptop,Tas,tas laptop biru saya jatuh atau tertinggal di Lab Kimia FST. berisi alat tulis dan charger,biru,Lab Kimia FST,2026-09-20,0
@@ -88,7 +88,7 @@ RPT-0086,found,mouse wireless,Barang Lainnya,Tadi menemukan mouse wireless kecok
 RPT-0087,found,ponsel Oppo,Handphone,Menemukan ponsel Oppo biru gelap di Aula Abdjan Soelaeman. layarnya sedikit lecet di sudut,biru gelap,Aula Abdjan Soelaeman,2026-07-05,48
 RPT-0088,found,kunci kos,Kunci,Menemukan kunci kos biru tua yang ditinggalkan di Gedung Student Center (SC). gagang kunci diberi tanda warna,biru tua,Gedung Student Center (SC),2026-09-06,0
 RPT-0089,lost,handphone Oppo,Handphone,handphone Oppo warna merah milik saya tertinggal di Lab Kimia FST. masih ada sisa baterai saat hilang,merah,Lab Kimia FST,2026-08-06,30
-RPT-0090,found,laptop Lenovo,Laptop,Ada laptop Lenovo biru tua tak bertuan di Ruang Kelas FST 201. sedikit lecet di bagian pojok casing. Silakan klaim,biru tua,Ruang Kelas FST 201,2026-09-06,0
+RPT-0090,found,laptop Lenovo,Laptop,Ada laptop Lenovo biru tua tertinggal di Ruang Kelas FST 201. sedikit lecet di bagian pojok casing. Silakan klaim,biru tua,Ruang Kelas FST 201,2026-09-06,0
 RPT-0091,lost,handphone Vivo,Handphone,Saya baru sadar handphone Vivo merah marun saya tidak ada. Terakhir di Kantin Al-Jami'ah. layar ada goresan kecil di pojok,merah marun,Kantin Al-Jami'ah,2026-09-22,0
 RPT-0092,found,botol air,Barang Lainnya,Ketemu botol air violet di Gedung FEBI. USB drive 32 giga bermerk Sandisk. Silakan klaim,violet,Gedung FEBI,2026-09-09,9
 RPT-0093,found,backpack,Tas,Barang temuan: backpack berwarna navy di Gedung FST. terdapat tempelan stiker di muka tas,navy,Gedung FST,2026-08-23,47
@@ -158,7 +158,7 @@ RPT-0156,lost,earphone,Barang Lainnya,earphone biru milik saya tidak ada saat ke
 RPT-0157,found,laptop Dell,Laptop,Tadi menemukan laptop Dell merah tua di sekitar Mushola Gedung Fakultas Ushuluddin. daya tahan baterainya agak menurun,merah tua,Mushola Gedung Fakultas Ushuluddin,2026-09-10,60
 RPT-0158,found,backpack,Tas,Barang temuan: backpack berwarna keemasan di Halte DAMRI Depan Kampus. ada buku dan laptop di dalamnya,keemasan,Halte DAMRI Depan Kampus,2026-09-01,65
 RPT-0159,lost,earphone,Barang Lainnya,Butuh bantuan! earphone pink milik saya hilang di Perpustakaan Pusat Rachmat Djatnika. kabel charger type C,pink,Perpustakaan Pusat Rachmat Djatnika,2026-09-15,18
-RPT-0160,found,tas punggung,Tas,"Ada tas punggung hitam tak bertuan di Kantin Al-Jami'ah. bermerk outdoor, ada label nama. Silakan klaim",hitam,Kantin Al-Jami'ah,2026-08-05,0
+RPT-0160,found,tas punggung,Tas,"Ada tas punggung hitam tertinggal di Kantin Al-Jami'ah. bermerk outdoor, ada label nama. Silakan klaim",hitam,Kantin Al-Jami'ah,2026-08-05,0
 RPT-0161,lost,kartu mahasiswa,Kartu Identitas,kartu mahasiswa hitam saya hilang di sekitar Ruang Kelas FST 201. kartu akses gedung laboratorium,hitam,Ruang Kelas FST 201,2026-09-21,68
 RPT-0162,lost,ID card,Kartu Identitas,Kehilangan ID card merah marun di Fakultas Ekonomi dan Bisnis Islam (FEBI) pada tanggal 1 Oktober 2026. ada gantungan tali di kartu. Sangat penting bagi saya,merah marun,Fakultas Ekonomi dan Bisnis Islam (FEBI),2026-10-01,0
 RPT-0163,lost,handphone Oppo,Handphone,"Kehilangan handphone Oppo kuning di Lorong Gedung FST pada tanggal 5 Agustus 2026. layar 6.5 inci, agak besar. Sangat penting bagi saya",kuning,Lorong Gedung FST,2026-08-05,0
@@ -169,7 +169,7 @@ RPT-0167,lost,laptop Dell,Laptop,"Mohon bantuan, saya kehilangan laptop Dell ber
 RPT-0168,found,dompet bifold,Dompet,Siapa pemilik dompet bifold warna ungu ini? Ditemukan di Taman Cibiru. ada uang tunai dan kartu-kartu,warna ungu,Taman Cibiru,2026-10-10,73
 RPT-0169,found,botol minum,Barang Lainnya,"Lapor penemuan: botol minum hitam di Gedung Al-Jami'ah (Rektorat). earbuds tanpa kabel, koneksi bluetooth",hitam,Gedung Al-Jami'ah (Rektorat),2026-07-28,0
 RPT-0170,lost,tas selempang,Tas,"Tolong bantu, tas selempang saya yang ungu tertinggal di Mushola Gedung Fakultas Ushuluddin. berisi buku kuliah dan laptop",ungu,Mushola Gedung Fakultas Ushuluddin,2026-07-05,2
-RPT-0171,found,kunci rumah,Kunci,Ada kunci rumah biru tua tak bertuan di Ruang UKM Seni & Musik (SC). terdiri dari tiga buah kunci. Silakan klaim,biru tua,Ruang UKM Seni & Musik (SC),2026-07-09,0
+RPT-0171,found,kunci rumah,Kunci,Ada kunci rumah biru tua tertinggal di Ruang UKM Seni & Musik (SC). terdiri dari tiga buah kunci. Silakan klaim,biru tua,Ruang UKM Seni & Musik (SC),2026-07-09,0
 RPT-0172,found,ikat pinggang,Aksesori,Barang temuan di Aula Anwar Musaddad: ikat pinggang kuning. bucket hat tanpa motif,kuning,Aula Anwar Musaddad,2026-08-13,0
 RPT-0173,found,MacBook,Laptop,Ditemukan MacBook kecoklatan di area Ruang UKM Seni & Musik (SC). daya tahan baterainya agak menurun,kecoklatan,Ruang UKM Seni & Musik (SC),2026-08-01,24
 RPT-0174,lost,penggaris,Alat Tulis,Tolong bantu cari penggaris merah marun yang hilang di Toilet Lantai 2 Gedung FST. buku agenda harian,merah marun,Toilet Lantai 2 Gedung FST,2026-08-18,0
@@ -203,7 +203,7 @@ RPT-0201,lost,stabilo,Alat Tulis,Tolong bantu cari stabilo merah marun yang hila
 RPT-0202,lost,laptop Asus,Laptop,Hilang: laptop Asus merah dari Ruang UKM Seni & Musik (SC). charger original bawaan laptop. Jika menemukan tolong hubungi,merah,Ruang UKM Seni & Musik (SC),2026-07-15,0
 RPT-0203,found,HP android,Handphone,Ditemukan HP android pink dekat Lapangan Olahraga Student Center. di belakang case ada tempelan stiker. Hubungi untuk klaim,pink,Lapangan Olahraga Student Center,2026-07-01,0
 RPT-0204,lost,kalung,Aksesori,Apakah ada yang menemukan kalung krem di Kantin Ma'had? topi baseball dengan logo. Mohon hubungi saya,krem,Kantin Ma'had,2026-09-20,61
-RPT-0205,found,laptop HP,Laptop,Ada laptop HP merah marun tak bertuan di Gazebo Taman Cibiru. daya tahan baterainya agak menurun. Silakan klaim,merah marun,Gazebo Taman Cibiru,2026-09-28,0
+RPT-0205,found,laptop HP,Laptop,Ada laptop HP merah marun tertinggal di Gazebo Taman Cibiru. daya tahan baterainya agak menurun. Silakan klaim,merah marun,Gazebo Taman Cibiru,2026-09-28,0
 RPT-0206,lost,kalung,Aksesori,Saya lupa menaruh kalung abu-abu di Gedung Lecture Hall (GKB). cincin polos tanpa ukiran. Sangat butuh,abu-abu,Gedung Lecture Hall (GKB),2026-08-15,43
 RPT-0207,found,kalkulator,Alat Tulis,Barang temuan: kalkulator berwarna biru dongker di Halte DAMRI Depan Kampus. pencil case bermotif floral,biru dongker,Halte DAMRI Depan Kampus,2026-09-26,53
 RPT-0208,found,kunci loker,Kunci,Ada yang merasa kehilangan kunci loker merah marun di sekitar Toilet Lantai 2 Gedung FST? kunci kendaraan matic Honda,merah marun,Toilet Lantai 2 Gedung FST,2026-07-25,0
@@ -218,7 +218,7 @@ RPT-0216,lost,SIM,Kartu Identitas,"Tolong bantu, SIM saya yang kuning tertinggal
 RPT-0217,found,key ring,Kunci,Menemukan key ring warna coklat di area Fakultas Saintek (FST). key chain berbahan leather,warna coklat,area Fakultas Saintek (FST),2026-08-07,31
 RPT-0218,lost,kunci sepeda,Kunci,"Tolong bantu, kunci sepeda saya yang abu-abu tertinggal di Perpustakaan Pusat Rachmat Djatnika. ada label nomor kamar",abu-abu,Perpustakaan Pusat Rachmat Djatnika,2026-08-23,76
 RPT-0219,found,handphone Oppo,Handphone,Saya mau melaporkan penemuan handphone Oppo kuning di Ruang Kelas FST 201. pakai case bening,kuning,Ruang Kelas FST 201,2026-09-15,0
-RPT-0220,found,earphone,Barang Lainnya,Ada earphone krem tak bertuan di Pos Satpam Gerbang Utama. payung ukuran besar tanpa motif. Silakan klaim,krem,Pos Satpam Gerbang Utama,2026-09-04,0
+RPT-0220,found,earphone,Barang Lainnya,Ada earphone krem tertinggal di Pos Satpam Gerbang Utama. payung ukuran besar tanpa motif. Silakan klaim,krem,Pos Satpam Gerbang Utama,2026-09-04,0
 RPT-0221,found,kartu akses gedung,Kartu Identitas,Menemukan kartu akses gedung violet di ruang Lab Informatika FST. card khusus untuk masuk lab,violet,ruang Lab Informatika FST,2026-08-21,14
 RPT-0222,found,headset kecil,Barang Lainnya,Barang ditemukan: headset kecil merah muda di Perpustakaan Rachmat Djatnika. kabel USB-C untuk pengisian daya,merah muda,Perpustakaan Rachmat Djatnika,2026-09-16,18
 RPT-0223,lost,topi,Aksesori,topi putih milik saya tidak ada saat kembali ke Perpustakaan Pusat Rachmat Djatnika. jam tangan tali kulit,putih,Perpustakaan Pusat Rachmat Djatnika,2026-09-02,0
@@ -230,9 +230,9 @@ RPT-0228,lost,dompet kain,Dompet,dompet kain krem milik saya tidak ada saat kemb
 RPT-0229,found,stabilo,Alat Tulis,Barang temuan: stabilo berwarna putih bersih di tempat wudhu Masjid Ikomah. mechanical pencil ukuran halus,putih bersih,tempat wudhu Masjid Ikomah,2026-08-21,26
 RPT-0230,lost,dompet wanita,Dompet,Saya kehilangan dompet wanita emas di Ruang Kelas Tarbiyah 102. ada gantungan kecil di resleting,emas,Ruang Kelas Tarbiyah 102,2026-07-07,28
 RPT-0231,lost,pulpen,Alat Tulis,Saya tidak sengaja meninggalkan pulpen merah marun di Gazebo Taman Cibiru. set stabilo 6 warna,merah marun,Gazebo Taman Cibiru,2026-07-31,62
-RPT-0232,found,flashdisk,Barang Lainnya,Ada flashdisk krem tak bertuan di Ruang Kelas FST 201. mouse tanpa kabel bermerk Logitech. Silakan klaim,krem,Ruang Kelas FST 201,2026-10-02,0
+RPT-0232,found,flashdisk,Barang Lainnya,Ada flashdisk krem tertinggal di Ruang Kelas FST 201. mouse tanpa kabel bermerk Logitech. Silakan klaim,krem,Ruang Kelas FST 201,2026-10-02,0
 RPT-0233,lost,handphone Oppo,Handphone,Saya baru sadar handphone Oppo ungu saya tidak ada. Terakhir di Mushola Gedung Fakultas Ushuluddin. ada pop socket di belakang,ungu,Mushola Gedung Fakultas Ushuluddin,2026-07-22,0
-RPT-0234,found,kartu akses gedung,Kartu Identitas,Ada kartu akses gedung pink tak bertuan di Pos Satpam Gerbang Utama. card khusus untuk masuk lab. Silakan klaim,pink,Pos Satpam Gerbang Utama,2026-07-31,0
+RPT-0234,found,kartu akses gedung,Kartu Identitas,Ada kartu akses gedung pink tertinggal di Pos Satpam Gerbang Utama. card khusus untuk masuk lab. Silakan klaim,pink,Pos Satpam Gerbang Utama,2026-07-31,0
 RPT-0235,found,ponsel Xiaomi,Handphone,Ada ponsel Xiaomi kuning cerah tertinggal di Lab Informatika FST. HP masih dalam keadaan menyala. Silakan hubungi untuk klaim,kuning cerah,Lab Informatika FST,2026-08-30,57
 RPT-0236,found,pensil mekanik,Alat Tulis,"Barang temuan di Taman Cibiru Kampus 1: pensil mekanik coklat. pen bermerk Parker, warna metalik",coklat,Taman Cibiru Kampus 1,2026-09-23,0
 RPT-0237,found,tempat pensil,Alat Tulis,Siapa punya tempat pensil merah marun? Ketemu di Kantin Fakultas Sains dan Teknologi (FST). notebook spiral ukuran sedang,merah marun,Kantin Fakultas Sains dan Teknologi (FST),2026-08-15,0
@@ -276,7 +276,7 @@ RPT-0274,found,kunci sepeda,Kunci,"Saya mau melaporkan penemuan kunci sepeda cok
 RPT-0275,lost,power bank,Barang Lainnya,"Mohon bantuan, saya kehilangan power bank berwarna krem di Lobby Gedung Fakultas Tarbiyah (FTK). flashdisk 32GB merk Sandisk",krem,Lobby Gedung Fakultas Tarbiyah (FTK),2026-09-24,45
 RPT-0276,lost,dompet kecil,Dompet,"Tolong, dompet kecil saya krem hilang di Parkiran Motor Gerbang Depan. model lipat dua, ada foto di dalamnya. Terakhir terlihat tanggal 17 September 2026",krem,Parkiran Motor Gerbang Depan,2026-09-17,0
 RPT-0277,lost,laptop Asus,Laptop,laptop Asus krem saya jatuh atau tertinggal di Fakultas Syariah dan Hukum (FSH). keyboard ada tombol yang agak lengket,krem,Fakultas Syariah dan Hukum (FSH),2026-08-30,0
-RPT-0278,found,sling bag,Tas,Ada sling bag abu-abu tak bertuan di Lab Kimia FST. strap-nya sudah mulai pudar. Silakan klaim,abu-abu,Lab Kimia FST,2026-08-21,0
+RPT-0278,found,sling bag,Tas,Ada sling bag abu-abu tertinggal di Lab Kimia FST. strap-nya sudah mulai pudar. Silakan klaim,abu-abu,Lab Kimia FST,2026-08-21,0
 RPT-0279,lost,kunci sepeda,Kunci,Hilang: kunci sepeda emas dari Lab Kimia FST. ada karet warna-warni di gagangnya. Jika menemukan tolong hubungi,emas,Lab Kimia FST,2026-09-28,0
 RPT-0280,lost,topi,Aksesori,"Mohon bantuannya, topi berwarna merah marun tertinggal di Lab Kimia FST. topi baseball dengan logo. Sangat butuh",merah marun,Lab Kimia FST,2026-08-04,0
 RPT-0281,lost,payung,Barang Lainnya,Baru saja kehilangan payung berwarna merah saat berada di Gazebo Taman Cibiru. mouse wireless Logitech,merah,Gazebo Taman Cibiru,2026-07-27,54
@@ -314,12 +314,12 @@ RPT-0312,lost,dompet kain,Dompet,"dompet kain biru saya jatuh atau tertinggal di
 RPT-0313,found,glasses,Aksesori,Saya menemukan glasses berwarna warna hitam di Sekretariat DEMA-U. cap dengan emblem di depan,warna hitam,Sekretariat DEMA-U,2026-10-08,7
 RPT-0314,found,kalung,Aksesori,Ada kalung warna perak tertinggal di Lab Fisika FST. necklace dengan pendant mini. Silakan hubungi untuk klaim,warna perak,Lab Fisika FST,2026-08-03,79
 RPT-0315,lost,kunci motor,Kunci,"Lapor kehilangan kunci motor hijau di Ruang Kelas Tarbiyah 102, tanggal 1 Agustus 2026. gantungan kunci berbentuk hati",hijau,Ruang Kelas Tarbiyah 102,2026-08-01,0
-RPT-0316,found,payung,Barang Lainnya,Ada payung coklat tak bertuan di Aula Abdjan Soelaeman. headphone gaming ada mikrofonnya. Silakan klaim,coklat,Aula Abdjan Soelaeman,2026-07-13,0
+RPT-0316,found,payung,Barang Lainnya,Ada payung coklat tertinggal di Aula Abdjan Soelaeman. headphone gaming ada mikrofonnya. Silakan klaim,coklat,Aula Abdjan Soelaeman,2026-07-13,0
 RPT-0317,lost,sling bag,Tas,Saya kehilangan sling bag kuning di Ruang UKM Seni & Musik (SC). tali sudah agak lusuh,kuning,Ruang UKM Seni & Musik (SC),2026-07-28,29
 RPT-0318,found,dompet pria,Dompet,Ditemukan dompet pria ungu dekat Gazebo Taman Cibiru. terdapat saku koin dengan resleting. Hubungi untuk klaim,ungu,Gazebo Taman Cibiru,2026-07-13,0
 RPT-0319,lost,totebag,Tas,Tolong bantu cari totebag merah marun yang hilang di Kantin Al-Jami'ah. ada saku tersembunyi di belakang,merah marun,Kantin Al-Jami'ah,2026-08-04,0
 RPT-0320,lost,KTM,Kartu Identitas,"Saya tidak sengaja meninggalkan KTM putih di Halte DAMRI Depan Kampus. SIM C motor, baru perpanjang",putih,Halte DAMRI Depan Kampus,2026-07-13,5
-RPT-0321,found,handphone Samsung,Handphone,Ada handphone Samsung ungu tak bertuan di Toilet Lantai 2 Gedung FST. background-nya gambar kucing. Silakan klaim,ungu,Toilet Lantai 2 Gedung FST,2026-09-17,0
+RPT-0321,found,handphone Samsung,Handphone,Ada handphone Samsung ungu tertinggal di Toilet Lantai 2 Gedung FST. background-nya gambar kucing. Silakan klaim,ungu,Toilet Lantai 2 Gedung FST,2026-09-17,0
 RPT-0322,found,tempat pensil,Alat Tulis,Saya mau melaporkan penemuan tempat pensil biru tua di Lab Fisika FST. highlighter set berisi enam warna,biru tua,Lab Fisika FST,2026-08-29,0
 RPT-0323,lost,HP android,Handphone,"Tolong, HP android saya pink hilang di Taman Cibiru Kampus 1. masih ada sisa baterai saat hilang. Terakhir terlihat tanggal 14 Agustus 2026",pink,Taman Cibiru Kampus 1,2026-08-14,0
 RPT-0324,lost,dompet lipat,Dompet,Tolong bantu cari dompet lipat emas yang hilang di Pos Satpam Gerbang Utama. berisi SIM dan STNK motor,emas,Pos Satpam Gerbang Utama,2026-07-13,0
@@ -329,7 +329,7 @@ RPT-0327,found,dompet lipat,Dompet,"Lapor penemuan: dompet lipat merah di Masjid
 RPT-0328,lost,kunci sepeda,Kunci,"Lapor kehilangan kunci sepeda coklat di Gedung Student Center (SC), tanggal 14 Juli 2026. gantungan kunci karakter doraemon",coklat,Gedung Student Center (SC),2026-07-14,0
 RPT-0329,found,earphone,Barang Lainnya,Ada yang merasa kehilangan earphone krem di sekitar Lab Komputer FST (Lab Informatika)? headphone gaming ada mikrofonnya,krem,Lab Komputer FST (Lab Informatika),2026-07-23,0
 RPT-0330,found,kartu mahasiswa,Kartu Identitas,Barang temuan: kartu mahasiswa berwarna brown di Mushola Gedung Fakultas Ushuluddin. kartu identitas original,brown,Mushola Gedung Fakultas Ushuluddin,2026-07-25,77
-RPT-0331,found,HP android,Handphone,"Ada HP android biru tua tak bertuan di Aula Abdjan Soelaeman. penyimpanan besar, warna ombre. Silakan klaim",biru tua,Aula Abdjan Soelaeman,2026-07-09,0
+RPT-0331,found,HP android,Handphone,"Ada HP android biru tua tertinggal di Aula Abdjan Soelaeman. penyimpanan besar, warna ombre. Silakan klaim",biru tua,Aula Abdjan Soelaeman,2026-07-09,0
 RPT-0332,lost,dompet kecil,Dompet,"Saya baru sadar dompet kecil ungu saya tidak ada. Terakhir di Fakultas Syariah dan Hukum (FSH). merk Hush Puppies, ada inisial nama",ungu,Fakultas Syariah dan Hukum (FSH),2026-09-08,0
 RPT-0333,found,MacBook,Laptop,Menemukan MacBook hitam pekat di Pos Satpam Gerbang Utama. beberapa tombol keyboard sedikit bermasalah,hitam pekat,Pos Satpam Gerbang Utama,2026-09-13,42
 RPT-0334,found,gantungan kunci,Kunci,Tadi pagi menemukan gantungan kunci berwarna krem di Kantin Fakultas Sains dan Teknologi (FST). gagang kunci diberi tanda warna,krem,Kantin Fakultas Sains dan Teknologi (FST),2026-07-12,0
@@ -365,7 +365,7 @@ RPT-0363,lost,botol minum,Barang Lainnya,botol minum pink saya jatuh atau tertin
 RPT-0364,lost,headset,Barang Lainnya,Saya baru sadar headset merah marun saya tidak ada. Terakhir di Ruang Kelas Tarbiyah 102. flash disk kecil model slide,merah marun,Ruang Kelas Tarbiyah 102,2026-10-07,0
 RPT-0365,found,kalung,Aksesori,Barang temuan di Halte DAMRI Depan Kampus: kalung pink. sunglasses bentuk mata kucing,pink,Halte DAMRI Depan Kampus,2026-09-21,0
 RPT-0366,found,in-ear,Barang Lainnya,Ditemukan in-ear warna kebiruan tertinggal di parkiran kampus. tumbler dari bahan stainless steel,kebiruan,parkiran kampus,2026-08-31,72
-RPT-0367,found,KTP,Kartu Identitas,Ada KTP emas tak bertuan di Parkiran Mobil Gedung Rektorat. card khusus untuk masuk lab. Silakan klaim,emas,Parkiran Mobil Gedung Rektorat,2026-09-11,0
+RPT-0367,found,KTP,Kartu Identitas,Ada KTP emas tertinggal di Parkiran Mobil Gedung Rektorat. card khusus untuk masuk lab. Silakan klaim,emas,Parkiran Mobil Gedung Rektorat,2026-09-11,0
 RPT-0368,lost,pensil mekanik,Alat Tulis,"Lapor kehilangan pensil mekanik biru tua di Kantin Al-Jami'ah, tanggal 5 Agustus 2026. pulpen parker warna silver",biru tua,Kantin Al-Jami'ah,2026-08-05,0
 RPT-0369,lost,payung,Barang Lainnya,Kehilangan payung abu-abu di Kantin Ma'had pada tanggal 14 September 2026. kabel charger type C. Sangat penting bagi saya,abu-abu,Kantin Ma'had,2026-09-14,0
 RPT-0370,found,totebag,Tas,Lapor penemuan: totebag abu-abu di Taman Cibiru Kampus 1. strap-nya sudah mulai pudar,abu-abu,Taman Cibiru Kampus 1,2026-10-07,0
@@ -393,9 +393,11 @@ RPT-0391,lost,sling bag,Tas,sling bag warna hijau milik saya tertinggal di Fakul
 RPT-0392,lost,power bank,Barang Lainnya,Tolong bantu cari power bank putih yang hilang di Kantin Al-Jami'ah. power bank 10000mAh,putih,Kantin Al-Jami'ah,2026-07-02,0
 RPT-0393,lost,kartu akses gedung,Kartu Identitas,Hilang: kartu akses gedung hitam dari Kopma UIN SGD. kartu dengan foto lama. Jika menemukan tolong hubungi,hitam,Kopma UIN SGD,2026-07-31,0
 RPT-0394,lost,kunci gembok,Kunci,Kehilangan kunci gembok kuning di Kopma UIN SGD pada tanggal 4 Juli 2026. gantungan kunci berbentuk hati. Sangat penting bagi saya,kuning,Kopma UIN SGD,2026-07-04,0
-RPT-0395,found,tas punggung,Tas,Ada tas punggung emas tak bertuan di Toilet Lantai 2 Gedung FST. ada jaket dan payung lipat di dalamnya. Silakan klaim,emas,Toilet Lantai 2 Gedung FST,2026-07-20,0
+RPT-0395,found,tas punggung,Tas,Ada tas punggung emas tertinggal di Toilet Lantai 2 Gedung FST. ada jaket dan payung lipat di dalamnya. Silakan klaim,emas,Toilet Lantai 2 Gedung FST,2026-07-20,0
 RPT-0396,found,kunci motor,Kunci,Ketemu kunci motor hitam di Aula Abdjan Soelaeman tadi sore. kunci kendaraan matic Honda,hitam,Aula Abdjan Soelaeman,2026-08-01,0
 RPT-0397,lost,dompet lipat,Dompet,"Mohon bantuan, saya kehilangan dompet lipat berwarna ungu di Taman Cibiru Kampus 1. berisi uang dan beberapa kartu",ungu,Taman Cibiru Kampus 1,2026-10-08,73
 RPT-0398,found,anak kunci,Kunci,Siapa pemilik anak kunci kecoklatan ini? Ditemukan di Gedung Student Center (SC). ada gantungan boneka biru di kuncinya,kecoklatan,Gedung Student Center (SC),2026-07-12,13
 RPT-0399,lost,kunci rumah,Kunci,"Tolong bantu, kunci rumah saya yang coklat tertinggal di Gedung Student Center (SC). gantungan kunci karakter doraemon",coklat,Gedung Student Center (SC),2026-07-12,13
 RPT-0400,lost,iPhone,Handphone,iPhone biru tua milik saya tidak ada saat kembali ke Ruang Kelas FST 201. wallpaper foto kucing,biru tua,Ruang Kelas FST 201,2026-07-21,0
+RPT-0401,found,Barang Lainnya,Gedung FST,Ditemukan tumbler botol minum warna biru navy tertinggal di meja lobby Gedung FST. Silakan klaim,biru tua,Gedung FST,2026-10-10,81
+RPT-0402,lost,Barang Lainnya,Gedung FST,botol minum biru dongker,biru dongker,Gedung FST,2026-10-10,81

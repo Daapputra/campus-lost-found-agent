@@ -164,3 +164,46 @@ with tab_chat:
         # Proses NLP Agent
         tag, conf, bot_reply = predict_intent(user_input, chatbot_mode)
         pred_cat = predict_category(user_input)
+
+        # Menjalankan IndoBERT Semantic Matching jika user mencari/melaporkan kehilangan atau panjang kalimat > 3 kata
+        matches_df = pd.DataFrame()
+        if tag in ["lapor_hilang", "cek_status"] or len(user_input.split()) >= 4:
+            raw_matches = models["matcher"].search_matches(user_input, top_k=3)
+            if not raw_matches.empty:
+                matches_df = raw_matches[raw_matches["similarity_score"] >= (sim_threshold / 100.0)]
+
+        meta_info = f"Engine: {chatbot_mode} | Intent: '{tag}' ({conf:.1%}) | Prediksi Kategori: '{pred_cat}'"
+
+        with st.chat_message("assistant"):
+            st.markdown(bot_reply)
+            st.caption(meta_info)
+            if not matches_df.empty:
+                st.markdown("**🔎 Kandidat Barang Temuan Paling Mirip (IndoBERT):**")
+                for _, row in matches_df.iterrows():
+                    with st.container(border=True):
+                        c1, c2 = st.columns([4, 1])
+                        c1.markdown(f"**[{row['report_id']}] {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}")
+                        c1.write(row["description"])
+                        c2.metric("Kemiripan", f"{row['similarity_score']:.1%}")
+            elif tag == "lapor_hilang":
+                st.info("Belum ditemukan barang temuan di atas ambang batas kemiripan saat ini. Silakan isi tab **Buat Laporan Baru** agar tercatat di sistem.")
+
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": bot_reply,
+            "meta": meta_info,
+            "matches": matches_df
+        })
+
+# ==========================================
+# TAB 2: FORM LAPORAN BARU (AUTO-KLASIFIKASI)
+# ==========================================
+with tab_lapor:
+    st.subheader("Formulir Pelaporan Barang Hilang / Temuan")
+    st.write("Kategori barang akan di prediksi secara otomatis menggunakan model **TF-IDF + Logistic Regression**.")
+
+    with st.form("form_laporan", clear_on_submit=True):
+        col1, col2 = st.columns(2)
+        with col1:
+            jenis = st.selectboc("Jenis Laporan", ["lost (kehilangan)", "found (Menemukan Barang)"])
+            nama_barang = st.text_input("Nama Barang", placeholder="Contoh: Tumbler Eiger")

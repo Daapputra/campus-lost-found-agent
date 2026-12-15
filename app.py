@@ -1,0 +1,166 @@
+import os
+import json
+import random
+from datetime import date
+import joblib
+import numpy as np
+import pandas as pd
+import streamlit as st
+import tensorflow as tf
+from keras.layers import TextVectorization
+
+from src.preprocessing import clean_text
+from src.matcher import SemanticItemMatcher
+
+# Konfigurasi Halaman
+st.set_page_config(
+    page_title="Campus Lost Found Agent - UIN SGD Bandung",
+    page_icon="🔍",
+    layout="wide"
+)
+
+DATASET_PATH = "data/dataset_barang.csv"
+INTENTS_PATH = "data/intents.json"
+
+# --- LOAD MODEL & ENGINE (PAKE CACHE BIAR CEPET) ---
+@st.cache_resource
+def load_all_models():
+    # Model Klasifikasi Kategori Barang
+    tfidf_cat = joblib.load("models/tfidf_category.pkl")
+    ml_cat = joblib.load("models/ml_category_model.pkl")
+    enc_cat = joblib.load("models/category_encoder.pkl")
+
+    # Model Chatbot Basic ML
+    chat_tfidf = joblib.load("models/chatbot_tfidf.pkl")
+    chat_ml = joblib.load("models/chatbot_ml.pkl")
+    intent_enc = joblib.load("models/inten_encoder.pkl")
+
+    # Model Chatbot DL
+    chat_dl = tf.keras.models.load_model("models/chatbot_dl.keras")
+    vocab_dl = joblib.load("models/chatbot_dl_vocab.pkl")
+    vec_dl = TextVectorization(max_tokens=5000, ouput_mode="int", output_sequence_lenght=15)
+    vec_dl.set_vocabulary(vocab_dl)
+
+    # Semantic Matcher IndoBERT 
+    matcher = SemanticItemMatcher(csv_path=DATASET_PATH)
+
+    with open(INTENTS_PATH, "r", encoding="utf-8") as f:
+        intents_data = json.load(f)["intents"]
+
+    return {
+        "tfidf_cat": tfidf_cat,
+        "ml_cat": ml_cat,
+        "enc_cat": enc_cat,
+        "chat_tfidf":  chat_tfidf,
+        "chat_ml": chat_ml,
+        "intent_enc": intent_enc,
+        "chat_dl": chat_dl,
+        "vec_dl": vec_dl,
+        "matcher": matcher,
+        "intents": intents_data
+    }
+
+models = load_all_models()
+
+# --- FUNGSI PREDIKSI ---
+def predict_category(text: str) -> str:
+    cleanned = clean_text(text, use_stemming=True)
+    vec = models["tfidf_cat"]. transform([cleanned])
+    pred = models["ml_cat"].predict(vec)[0]
+    return models["enc_cat"].inverse_transform([pred])[0]
+
+def predict_intent(text: str, mode: str = "Basic ML (TF-IDF + LogReg)"):
+    cleanned = clean_text(text, use_stemming=True)
+    if mode.startswith("Basic ML"):
+        vec = models["chat_tfidf"].transform([cleanned])
+        probs = models["chat_ml"].predict_proba(vec)[0]
+    else:
+        seq = models["vec_dl"](tf.constant([cleanned], dtype=tf.string))
+        probs = models["chat_dl"].predict(seq, verbose=0)[0]
+
+    idx = int(np.argmax(probs))
+    confidence = float(probs[idx])
+    tag = models["intent_enc"].inverse_transform([idx])[0]
+
+    response_text = "Maaf, saya belum memahami maksud pesan tersebut."
+    for item in models["intents"]:
+        if item["tag"] == tag:
+            response_text = random.choice(item["responses"])
+            break
+    return tag, confidence, response_text
+
+# --- SIDEBAR: KONTROL ARSITEKTUR NLP ---
+with st.sidebar:
+    st.title("⚙️ Konfigurasi NLP Agent")
+    st.markdown("**UIN Sunan Gunung Djati Bandung**")
+    st.divider()
+
+    chatbot_mode = st.radio(
+        "Pilih Engine Klasifikasi Intent Chatbot",
+        [" Basic ML (TF-IDF + LogReg)", "Deep Learning (Embedding + NN)"],
+        help="Bandingkan performa dua model percakapan secara langsung."
+    )
+
+    sim_threshold = st.slider(
+        "Ambang Batas Kemiripan IndoBERT (%)",
+        min_value=30, max_value=85, value=45, step=5
+    )
+
+    st.divider()
+    st.caption("Pipelinie Aktif:")
+    st.markdown(
+        "- **Preprocessing:** Sastrawi Stemming\n"
+        "- **Klasifikasi:** TF-IDF + Logistic Regression\n"
+        "- **Semantic Search:** 'indobenchmark/indobert-base-p1'\n"
+        "- **Dialog Agent:** Hybrid Intent + Semantic Retrieval"
+    )
+
+# --- HEADER UTAMA ---
+st.title("🔍 Campus Lost & Found Agent")
+st.caption("Asisten Cerdas Pencarian & Pelaporan Barang Hilang - Lingkungan Kampus UIN SGD Bandung")
+
+tab_chat, tab_lapor, tab_data = st.tabs([
+    "Asisten Chatbot & Pencocokan",
+    "Buat Laporan Baru",
+    "Database Barang Kampus"
+])
+
+# ==========================================
+# TAB 1: CHATBOT & INDOBERT SEMANTIC MATCHING
+# ==========================================
+
+with tab_chat:
+    if "messages" not in st.session_state:
+        st.session_state.messages = [
+            {
+                "role": "assitant",
+                "content": "Assalamu'alaikum, Saya **Lost & Found Agent UIN SGD Bandung**. Ceritakan barang yang hilang (contoh: *'Botol minum biru ketinggalan di Gedung FST'*) atau tanyakan prosedur pengambilan barang.",
+                "meta": None,
+                "matches": None
+            }
+        ]
+
+    for msg in st.session_state.messages:
+        with st.chat_message(msg["role"]):
+            st.markdown(msg["content"])
+            if msg.get("meta"):
+                st.caption(msg["meta"])
+            if msg.get("matches") is not None and not msg["matches"].empty:
+                st.markdown("**🔎 Kandidat Barang Temuan Paling Mirip (IndoBERT):**")
+                for _, row in msg["matches"].iterrows():
+                    with st.container(border=True):
+                        c1, c2 = st.columns([4, 1])
+                        c1.markdown(f"**{{row['report_id']}} {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}'")
+                        c1.write(row["description"])
+                        c2.metric("Kemiripan", f"{row['similarity_score']:.1%}")
+
+    user_input = st.chat_input("Ketik pesan atau deskripsi barang hilang di UIN SGD...")
+    if user_input:
+        # Tampilkan pesan user
+        st.session_state.messages.append({"role": "user", "content": user_input})
+        with st.chat_message("user"):
+            st.markdown(user_input)
+
+        # Proses NLP Agent
+        tag, conf, bot_reply = predict_intent(user_input, chatbot_mode)
+        pred_cat = predict_category(user_input)

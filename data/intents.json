@@ -1,0 +1,81 @@
+{
+  "intents": [
+    {
+      "tag": "salam",
+      "patterns": [
+        "Halo", "Hai", "Assalamualaikum", "Selamat pagi", "Selamat siang",
+        "Selamat sore", "Permisi min", "Halo admin lost and found", "P", "Halo kak"
+      ],
+      "responses": [
+        "Waalaikumsalam! Selamat datang di Layanan Lost & Found UIN Sunan Gunung Djati Bandung. Ada barang yang hilang atau ingin dilaporkan ditemukan?"
+      ]
+    },
+    {
+      "tag": "lapor_hilang",
+      "patterns": [
+        "Saya kehilangan barang", "Barang saya hilang di kampus", "Mau lapor kehilangan",
+        "Dompet saya jatuh di gedung FST", "KTM saya hilang", "Kunci motor ketinggalan di parkiran",
+        "HP saya tertinggal di masjid ikomah", "Tolong cariin tas saya yang hilang",
+        "Laptop saya ketinggalan di ruang kelas", "Kehilangan botol minum di kantin"
+      ],
+      "responses": [
+        "Baik, silakan sebutkan ciri-ciri barang yang hilang (nama barang, warna, dan lokasi terakhir di UIN SGD) agar sistem mencocokkannya dengan database temuan."
+      ]
+    },
+    {
+      "tag": "lapor_temuan",
+      "patterns": [
+        "Saya menemukan barang", "Nemu barang tertinggal di kantin", "Ada barang ketinggalan",
+        "Saya nemu dompet di masjid", "Menemukan kunci motor di parkiran",
+        "Mau lapor penemuan barang", "Ada HP tertinggal di gazebo", "Nemu KTM mahasiswa",
+        "Barang tanpa pemilik ditemukan di perpustakaan", "Saya titip laporan barang temuan"
+      ],
+      "responses": [
+        "Terima kasih atas kejujuranmu! Silakan input detail barang temuan tersebut pada tab 'Lapor Barang Temuan' atau titipkan ke Pos Satpam Gerbang Utama UIN SGD."
+      ]
+    },
+    {
+      "tag": "cara_klaim",
+      "patterns": [
+        "Gimana cara ambil barangnya", "Syarat pengambilan barang", "Prosedur klaim barang temuan",
+        "Cara mengklaim barang saya", "Ambil barangnya dimana", "Apa syarat ambil dompet yang ketemu",
+        "Bagaimana prosedur verifikasi pemilik", "Lokasi pengambilan barang hilang"
+      ],
+      "responses": [
+        "Untuk mengklaim barang temuan: 1) Catat Kode Laporan (contoh: RPT-0401), 2) Datang ke Pos Satpam Gerbang Utama atau Sekretariat DEMA-U UIN SGD, 3) Tunjukkan KTM/KTP serta sebutkan ciri spesifik isi barang untuk verifikasi."
+      ]
+    },
+    {
+      "tag": "cek_status",
+      "patterns": [
+        "Cek daftar barang temuan", "Ada barang apa saja yang ditemukan hari ini",
+        "Lihat semua barang ditemukan", "Apakah dompet saya sudah ketemu",
+        "Cek database barang hilang", "Daftar temuan terbaru di kampus"
+      ],
+      "responses": [
+        "Kamu bisa langsung mengetik deskripsi barangmu di chat ini untuk dicocokkan otomatis oleh IndoBERT, atau buka tab 'Daftar Barang Kampus' di bagian atas."
+      ]
+    },
+    {
+      "tag": "lokasi_pos",
+      "patterns": [
+        "Dimana pos satpam kampus", "Lokasi penitipan barang hilang dimana",
+        "Alamat sekretariat lost and found", "Titip barang temuan kemana",
+        "Posko barang hilang UIN Bandung dimana"
+      ],
+      "responses": [
+        "Titik pusat penitipan dan verifikasi barang hilang/temuan UIN SGD Bandung berada di Pos Satpam Gerbang Utama (depan Gedung Al-Jami'ah) dan Ruang Layanan Kemahasiswaan Gedung Student Center."
+      ]
+    },
+    {
+      "tag": "terima_kasih",
+      "patterns": [
+        "Terima kasih", "Makasih banyak min", "Thanks infonya", "Alhamdulillah ketemu makasih",
+        "Oke siap makasih kak", "Sangat membantu terima kasih"
+      ],
+      "responses": [
+        "Sama-sama! Senang bisa membantu civitas akademika UIN SGD Bandung. Semoga urusannya dilancarkan!"
+      ]
+    }
+  ]
+}

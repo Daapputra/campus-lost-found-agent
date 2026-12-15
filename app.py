@@ -33,12 +33,12 @@ def load_all_models():
     # Model Chatbot Basic ML
     chat_tfidf = joblib.load("models/chatbot_tfidf.pkl")
     chat_ml = joblib.load("models/chatbot_ml.pkl")
-    intent_enc = joblib.load("models/inten_encoder.pkl")
+    intent_enc = joblib.load("models/intent_encoder.pkl")
 
     # Model Chatbot DL
     chat_dl = tf.keras.models.load_model("models/chatbot_dl.keras")
     vocab_dl = joblib.load("models/chatbot_dl_vocab.pkl")
-    vec_dl = TextVectorization(max_tokens=5000, ouput_mode="int", output_sequence_lenght=15)
+    vec_dl = TextVectorization(max_tokens=500, output_mode="int", output_sequence_length=15)
     vec_dl.set_vocabulary(vocab_dl)
 
     # Semantic Matcher IndoBERT 
@@ -97,7 +97,7 @@ with st.sidebar:
 
     chatbot_mode = st.radio(
         "Pilih Engine Klasifikasi Intent Chatbot",
-        [" Basic ML (TF-IDF + LogReg)", "Deep Learning (Embedding + NN)"],
+        ["Basic ML (TF-IDF + LogReg)", "Deep Learning (Embedding + NN)"],
         help="Bandingkan performa dua model percakapan secara langsung."
     )
 
@@ -107,7 +107,7 @@ with st.sidebar:
     )
 
     st.divider()
-    st.caption("Pipelinie Aktif:")
+    st.caption("Pipeline Aktif:")
     st.markdown(
         "- **Preprocessing:** Sastrawi Stemming\n"
         "- **Klasifikasi:** TF-IDF + Logistic Regression\n"
@@ -133,7 +133,7 @@ with tab_chat:
     if "messages" not in st.session_state:
         st.session_state.messages = [
             {
-                "role": "assitant",
+                "role": "assistant",
                 "content": "Assalamu'alaikum, Saya **Lost & Found Agent UIN SGD Bandung**. Ceritakan barang yang hilang (contoh: *'Botol minum biru ketinggalan di Gedung FST'*) atau tanyakan prosedur pengambilan barang.",
                 "meta": None,
                 "matches": None
@@ -150,7 +150,7 @@ with tab_chat:
                 for _, row in msg["matches"].iterrows():
                     with st.container(border=True):
                         c1, c2 = st.columns([4, 1])
-                        c1.markdown(f"**{{row['report_id']}} {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}'")
+                        c1.markdown(f"**{row['report_id']} {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}'")
                         c1.write(row["description"])
                         c2.metric("Kemiripan", f"{row['similarity_score']:.1%}")
 
@@ -182,7 +182,7 @@ with tab_chat:
                 for _, row in matches_df.iterrows():
                     with st.container(border=True):
                         c1, c2 = st.columns([4, 1])
-                        c1.markdown(f"**[{row['report_id']}] {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}")
+                        c1.markdown(f"**[{row['report_id']}] {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}'")
                         c1.write(row["description"])
                         c2.metric("Kemiripan", f"{row['similarity_score']:.1%}")
             elif tag == "lapor_hilang":
@@ -205,5 +205,5 @@ with tab_lapor:
     with st.form("form_laporan", clear_on_submit=True):
         col1, col2 = st.columns(2)
         with col1:
-            jenis = st.selectboc("Jenis Laporan", ["lost (kehilangan)", "found (Menemukan Barang)"])
+            jenis = st.selectbox("Jenis Laporan", ["lost (kehilangan)", "found (Menemukan Barang)"])
             nama_barang = st.text_input("Nama Barang", placeholder="Contoh: Tumbler Eiger")

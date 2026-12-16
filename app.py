@@ -207,3 +207,55 @@ with tab_lapor:
         with col1:
             jenis = st.selectbox("Jenis Laporan", ["lost (kehilangan)", "found (Menemukan Barang)"])
             nama_barang = st.text_input("Nama Barang", placeholder="Contoh: Tumbler Eiger")
+            warna = st.text_input("Warna Dominan", placeholder="Contoh: Hitam / Biru Tua")
+
+        with col2:
+            lokasi = st.text_input("Lokasi Kejadian (Area UIN SGD)", placeholder="Contoh: Masjid Ikomah / Gedung FST")
+            tanggal = st.date_input("Tanggal Kejadian", value=date.today())
+
+        deskripsi = st.text_area(
+            "Deskripsi Lengkap / Ciri khusus", 
+            placeholder="Contoh: Tertinggal di dekat tempat wudhu, ada stiker himpunan di bodi botol..."
+        )
+        submitted = st.form_submit_button("Simpan dan Analisis Laporan", type="primary")
+
+    if submitted:
+        if not nama_barang.strip() or not lokasi.strip() or not deskripsi.strip():
+            st.warning("Harap lengkapi minimal Nama Barang, Lokasi dan Deskripsi terlebih dahulu.")
+        else:
+            # Prediksi kategori barang otomatis dengan model ML
+            teks_gabungan = f"{nama_barang} {warna} {deskripsi}"
+            pred_kategori  = predict_category(teks_gabungan)
+
+            # Baca dataset dan buat ID laporan baru otomatis
+            df_curr = pd.read_csv(DATASET_PATH)
+            new_id = f"RPT-{len(df_curr) + 1:04d}"
+            report_type = "lost" if jenis.startswith("lost") else "found"
+
+            # Buat 1 baris data baru sesuai urutan kolom di dataset_barang.csv
+            new_row = pd.DataFrame([{
+                "report_id": new_id,
+                "report_type": report_type,
+                "item_name": nama_barang.strip(),
+                "category": pred_kategori,
+                "description": deskripsi.strip(),
+                "color": warna.strip() if warna.strip() else "tidak diketahui",
+                "location": lokasi.strip(),
+                "event_date": str(tanggal),
+                "match_group": 0
+            }])
+
+            # Gabungkan ke dataset lama lalu simpan ke file csv
+            df_update = pd.concat([df_curr, new_row],ignore_index=True)
+            df_update.to_csv(DATASET_PATH, index=False)
+
+            # Refresh memori IndoBERT jika laporan berjenis "found"
+            if report_type == "found":
+                with st.spinner("Memperbarui indeks pencarian IndoBERT..."):
+                    models["matcher"].refresh_database()
+
+            st.success(
+                f"Laporan berhasil disimpan dengan ID **{new_id}**! "
+                f"Sistem memprediksi kategori barang: **{pred_kategori}**."
+            )
+

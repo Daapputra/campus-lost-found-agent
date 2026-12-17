@@ -91,7 +91,7 @@ def predict_intent(text: str, mode: str = "Basic ML (TF-IDF + LogReg)"):
 
 # --- SIDEBAR: KONTROL ARSITEKTUR NLP ---
 with st.sidebar:
-    st.title("⚙️ Konfigurasi NLP Agent")
+    st.title("Campus Lost Found Agent")
     st.markdown("**UIN Sunan Gunung Djati Bandung**")
     st.divider()
 
@@ -118,11 +118,53 @@ with st.sidebar:
 # --- HEADER UTAMA ---
 st.title("🔍 Campus Lost & Found Agent")
 st.caption("Asisten Cerdas Pencarian & Pelaporan Barang Hilang - Lingkungan Kampus UIN SGD Bandung")
+# Styling CSS 
+st.markdown("""
+<style>
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px !important;
+    background-color: #f0f2f6 !important;
+    padding: 6px !important;
+    border-radius: 12px !important;
+    width: fit-content !important;
+}
+.stTabs button[data-baseweb="tab"] {
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    padding: 8px 18px !important;
+    color: #31333F !important;
+    transition: all 0.2s ease !important;
+    height: auto !important;
+}
+.stTabs button[data-baseweb="tab"] p {
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    margin: 0 !important;
+}
+.stTabs button[data-baseweb="tab"]:hover {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+.stTabs button[aria-selected="true"] {
+    background-color: #262730 !important;
+    border-color: #262730 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+}
+.stTabs button[aria-selected="true"] p {
+    color: #ffffff !important;
+}
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] {
+    display: none !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 tab_chat, tab_lapor, tab_data = st.tabs([
     "Asisten Chatbot & Pencocokan",
     "Buat Laporan Baru",
-    "Database Barang Kampus"
+    "Daftar Barang Kampus"
 ])
 
 # ==========================================
@@ -140,53 +182,83 @@ with tab_chat:
             }
         ]
 
-    for msg in st.session_state.messages:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
-            if msg.get("meta"):
-                st.caption(msg["meta"])
-            if msg.get("matches") is not None and not msg["matches"].empty:
-                st.markdown("**🔎 Kandidat Barang Temuan Paling Mirip (IndoBERT):**")
-                for _, row in msg["matches"].iterrows():
-                    with st.container(border=True):
-                        c1, c2 = st.columns([4, 1])
-                        c1.markdown(f"**{row['report_id']} {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}'")
-                        c1.write(row["description"])
-                        c2.metric("Kemiripan", f"{row['similarity_score']:.1%}")
+    if len(st.session_state.messages) > 2:
+        chat_box = st.container(height=420, border=True)
+    else:
+        chat_box = st.container()
 
-    user_input = st.chat_input("Ketik pesan atau deskripsi barang hilang di UIN SGD...")
-    if user_input:
-        # Tampilkan pesan user
-        st.session_state.messages.append({"role": "user", "content": user_input})
-        with st.chat_message("user"):
-            st.markdown(user_input)
+    with chat_box:
+        for msg in st.session_state.messages:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+                if msg.get("meta"):
+                    st.caption(msg["meta"])
+                if msg.get("matches") is not None and not msg["matches"].empty:
+                    st.markdown("**🔎 Kandidat Barang Temuan Paling Mirip (IndoBERT):**")
+                    for _, row in msg["matches"].iterrows():
+                        with st.container(border=True):
+                            c1, c2 = st.columns([4, 1])
+                            c1.markdown(f"**[{row['report_id']}] {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}'")
+                            c1.write(row["description"])
+                            c2.metric("Kemiripan", f"{row['similarity_score']:.1%}")
+    
+    # Tombol contoh cepat (hanya tampil saat belum ada chat dari user)
+    quick_prompt = None
+    if len(st.session_state.messages) == 1:
+        st.caption("Atau coba klik contoh pertanyaan berikut:")
+        q1, q2, q3 = st.columns(3)
+        if q1.button("Kunci motor hilang di parkiran", use_container_width=True):
+            quick_prompt = "Saya kehilangan kunci motor Honda hitam di parkiran gerbang depan"
+        if q2.button("Botol minum biru di FST", use_container_width=True):
+            quick_prompt = "Botol minum biru ketinggalan di Gedung FST"
+        if q3.button("Cara ambil barang temuan", use_container_width=True):
+            quick_prompt = "Gimana cara ambil barang temuan?"
+
+    # Baris bawah: kotak ketik chat (kiri) + tombol bersihkan chat (kanan)
+    col_input, col_reset = st.columns([6, 1])
+    with col_input:
+        user_input = st.chat_input("Ketik pesan atau deskripsi barang hilang di UIN SGD...")
+    with col_reset:
+        if st.button("🗑️ Reset", use_container_width=True, help="Bersihkan riwayat percakapan"):
+            del st.session_state["messages"]
+            st.rerun()
+
+    prompt = user_input or quick_prompt
+    if prompt:
+        # Tampilkan pesan user DI DALAM chat_box (bukan di bawah kotak input)
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        with chat_box:
+            with st.chat_message("user"):
+                st.markdown(prompt)
 
         # Proses NLP Agent
-        tag, conf, bot_reply = predict_intent(user_input, chatbot_mode)
-        pred_cat = predict_category(user_input)
+        tag, conf, bot_reply = predict_intent(prompt, chatbot_mode)
+        pred_cat = predict_category(prompt)
 
-        # Menjalankan IndoBERT Semantic Matching jika user mencari/melaporkan kehilangan atau panjang kalimat > 3 kata
+        # Menjalankan IndoBERT Semantic Matching jika user mencari/melaporkan kehilangan atau panjang kalimat >= 4 kata
         matches_df = pd.DataFrame()
-        if tag in ["lapor_hilang", "cek_status"] or len(user_input.split()) >= 4:
-            raw_matches = models["matcher"].search_matches(user_input, top_k=3)
+        if tag in ["lapor_hilang", "cek_status"] or len(prompt.split()) >= 4:
+            raw_matches = models["matcher"].search_matches(prompt, top_k=3)
             if not raw_matches.empty:
                 matches_df = raw_matches[raw_matches["similarity_score"] >= (sim_threshold / 100.0)]
 
         meta_info = f"Engine: {chatbot_mode} | Intent: '{tag}' ({conf:.1%}) | Prediksi Kategori: '{pred_cat}'"
 
-        with st.chat_message("assistant"):
-            st.markdown(bot_reply)
-            st.caption(meta_info)
-            if not matches_df.empty:
-                st.markdown("**🔎 Kandidat Barang Temuan Paling Mirip (IndoBERT):**")
-                for _, row in matches_df.iterrows():
-                    with st.container(border=True):
-                        c1, c2 = st.columns([4, 1])
-                        c1.markdown(f"**[{row['report_id']}] {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}'")
-                        c1.write(row["description"])
-                        c2.metric("Kemiripan", f"{row['similarity_score']:.1%}")
-            elif tag == "lapor_hilang":
-                st.info("Belum ditemukan barang temuan di atas ambang batas kemiripan saat ini. Silakan isi tab **Buat Laporan Baru** agar tercatat di sistem.")
+        # Tampilkan balasan bot DI DALAM chat_box juga
+        with chat_box:
+            with st.chat_message("assistant"):
+                st.markdown(bot_reply)
+                st.caption(meta_info)
+                if not matches_df.empty:
+                    st.markdown("**🔎 Kandidat Barang Temuan Paling Mirip (IndoBERT):**")
+                    for _, row in matches_df.iterrows():
+                        with st.container(border=True):
+                            c1, c2 = st.columns([4, 1])
+                            c1.markdown(f"**[{row['report_id']}] {row['item_name'].title()} ({row['color']})** - Lokasi: '{row['location']}'")
+                            c1.write(row["description"])
+                            c2.metric("Kemiripan", f"{row['similarity_score']:.1%}")
+                elif tag == "lapor_hilang":
+                    st.info("Belum ditemukan barang temuan di atas ambang batas kemiripan saat ini. Silakan isi tab **Buat Laporan Baru** agar tercatat di sistem.")
 
         st.session_state.messages.append({
             "role": "assistant",
@@ -194,6 +266,8 @@ with tab_chat:
             "meta": meta_info,
             "matches": matches_df
         })
+        if quick_prompt:
+            st.rerun()
 
 # ==========================================
 # TAB 2: FORM LAPORAN BARU (AUTO-KLASIFIKASI)
@@ -205,7 +279,7 @@ with tab_lapor:
     with st.form("form_laporan", clear_on_submit=True):
         col1, col2 = st.columns(2)
         with col1:
-            jenis = st.selectbox("Jenis Laporan", ["lost (kehilangan)", "found (Menemukan Barang)"])
+            jenis = st.selectbox("Jenis Laporan", ["lost (Kehilangan Barang)", "found (Menemukan Barang)"])
             nama_barang = st.text_input("Nama Barang", placeholder="Contoh: Tumbler Eiger")
             warna = st.text_input("Warna Dominan", placeholder="Contoh: Hitam / Biru Tua")
 

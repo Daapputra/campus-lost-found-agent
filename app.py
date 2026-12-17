@@ -259,3 +259,52 @@ with tab_lapor:
                 f"Sistem memprediksi kategori barang: **{pred_kategori}**."
             )
 
+# ==========================================
+# TAB 3: DATABASE BARANG KAMPUS
+# ==========================================
+with tab_data:
+    st.subheader("Database Laporan Barang Hilang dan Temuan UIN SGD")
+    df_all = pd.read_csv(DATASET_PATH)
+
+    # Ringkasan statistik
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Total Laporan", len(df_all))
+    m2.metric("Barang Hilang (Lost)", int((df_all["report_type"] == "lost").sum()))
+    m3.metric("Barang Ditemukan (Found)", int((df_all["report_type"] == "found").sum()))
+
+    st.divider()
+
+    # Filter interaktif
+    f1, f2, f3 = st.columns(3)
+    with f1:
+        filter_type = st.selectbox("Filter Jenis Laporan", ["Semua", "lost", "found"])
+    with f2:
+        daftar_kategori = ["Semua"] + sorted(df_all["category"].dropna().unique().tolist())
+        filter_cat = st.selectbox("Filter Kategori", daftar_kategori)
+    with f3:
+        keyword = st.text_input("Cari Nama / Lokasi / Deskripsi", placeholder="Contoh: FST, dompet, hitam...")
+
+    # Terapkan fiter ke DataFrame
+    df_view = df_all.copy()
+    if filter_type != "Semua":
+        df_view = df_view[df_view["report_type"] == filter_type]
+    if filter_cat != "Semua":
+        df_view = df_view[df_view["category"] == filter_cat]
+    if keyword.strip():
+        kw = keyword.strip()
+        mask = (
+            df_view["item_name"].astype(str).str.contains(kw, case=False, na=False, regex=False) | 
+            df_view["location"].astype(str).str.contains(kw, case=False, na=False, regex=False) |
+            df_view["description"].astype(str).str.contains(kw, case=False, na=False, regex=False)
+        )
+        df_view = df_view[mask]
+
+    # Urutkan dari laporan terbaru di paling atas
+    df_view = df_view.iloc[::-1]
+
+    st.caption(f"Menampilkan **{len(df_view)}** dari **{len(df_all)}** total laporan.")
+    st.dataframe(
+        df_view[["report_id", "report_type", "item_name", "category", "color", "location", "event_date", "description"]],
+        use_container_width=True,
+        hide_index=True
+    )

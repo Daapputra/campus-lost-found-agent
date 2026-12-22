@@ -96,7 +96,7 @@ with st.sidebar:
     st.divider()
 
     chatbot_mode = st.radio(
-        "Pilih Engine Klasifikasi Intent Chatbot",
+        "Pilih Model Chatbot",
         ["Basic ML (TF-IDF + LogReg)", "Deep Learning (Embedding + NN)"],
         help="Bandingkan performa dua model percakapan secara langsung."
     )

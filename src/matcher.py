@@ -1,7 +1,8 @@
 import numpy as np
 import pandas as pd 
 import torch
-from transformers import AutoTokenizer, AutoModel
+from transformers import AutoConfig, AutoTokenizer, AutoModel
+from transformers.utils import cached_file
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -11,7 +12,11 @@ class SemanticItemMatcher:
     def __init__(self, csv_path: str = "data/dataset_barang.csv"):
         self.csv_path = csv_path
         self.tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-        self.model = AutoModel.from_pretrained(MODEL_NAME)
+        config = AutoConfig.from_pretrained(MODEL_NAME)
+        ckpt_path = cached_file(MODEL_NAME, "pytorch_model.bin")
+        state_dict = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+        self.model = AutoModel.from_pretrained(None, config=config, state_dict=state_dict)
+        del state_dict
         self.model.eval()
         self.tfidf = TfidfVectorizer(ngram_range=(1, 2))
         self.refresh_database()
